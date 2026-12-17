@@ -12,8 +12,12 @@
    PICTURE: animated yellow Interpretations poster, then Intersections (journey map), Interim (ring of covers), Interlude (thresholds).
    COLOUR+TYPE: umbrella yellow #FBED21 / black / white; Intersections green; Interim magenta; Interlude violet.
    Abolition headings (Anton stands in), Acumin (Barlow / Barlow Condensed stand in). */
-@font-face{font-family:"Abolition";src:url(fonts/abolition.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Acumin";src:url(fonts/acumin-variable.woff) format("woff");font-weight:100 900;font-stretch:50% 115%;font-display:swap}
+@font-face{font-family:"Abolition";src:url(fonts/abolition.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Acumin";src:url(fonts/acumin-variable.woff) format("woff");font-weight:100 900;font-stretch:50% 115%;font-style:normal;font-display:swap}
+/* everything upright: no slant from the variable font, no browser-made italics */
+html{font-synthesis:none}
+*,*::before,*::after{font-style:normal!important;font-variation-settings:"slnt" 0}
+em,i,cite,address,dfn,var{font-style:normal!important}
 :root{--yel:#FBED21;--ink:#000;--mute:#5d5d5d;--line:#e2e2e2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
