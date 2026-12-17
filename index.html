@@ -42,8 +42,13 @@ a{color:inherit}button{font:inherit;color:inherit}
 .top nav a.sec{color:var(--c);box-shadow:inset 0 -4px 0 transparent;transition:box-shadow .3s,transform .25s cubic-bezier(.3,1.8,.5,1)}
 .top nav a.sec:hover{color:var(--c);transform:translateY(-2px)}
 .top nav a.sec.cur{box-shadow:inset 0 -5px 0 var(--c)}
+.top nav a.sec.cur,.tabs a.sec.cur{margin-top:0;color:var(--c)}
+.tabs a.sec.cur{font-size:inherit}
 .top nav a:hover{opacity:.85}
-.top .ip{height:66px;width:auto;display:block}
+.top{--iph:clamp(92px,8.4vw,128px)}
+.top .ip{position:absolute;right:max(3vw,14px);top:8px;height:var(--iph);width:auto;display:block;z-index:31;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.top .ip:hover{transform:rotate(-2deg) scale(1.03)}
+.top nav{margin-right:calc(var(--iph) * 2.184 + 4px)}
 .go{background:#000;color:#fff!important;padding:10px 18px!important;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .go:hover{background:var(--yel)!important;color:#000!important}
 @media(max-width:1000px){.top nav .hide{display:none}}
@@ -55,8 +60,8 @@ a{color:inherit}button{font:inherit;color:inherit}
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:80px;z-index:29;height:44px;background:#fff;border-bottom:1px solid #e4e4e4}
   .tabs a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:Acumin,"Barlow Condensed",sans-serif;font-stretch:72%;font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--c);box-shadow:inset 0 -3px 0 transparent;transition:box-shadow .25s,background .25s}
   .tabs a.cur{box-shadow:inset 0 -4px 0 var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}}
-@media(max-width:620px){.top{height:64px;gap:10px}.top .smi{height:40px}.top .ip{height:46px}.go{font-size:15px!important;padding:8px 12px!important}.go .lg{display:none}:root{--hd:108px}html{scroll-padding-top:108px}.tabs{top:64px}.tabs a{font-size:15px}}
-@media(max-width:420px){.top .ip{display:none}.top .smi{height:36px}}
+@media(max-width:620px){.top{height:64px;gap:10px}.top .smi{height:40px}.top{--iph:58px}.top .ip{top:3px;right:10px;filter:none}.go .tx{display:none}.go .ni{margin:0}.go{padding:10px!important;min-width:44px;justify-content:center}.go{font-size:15px!important;padding:8px 12px!important}.go .lg{display:none}:root{--hd:108px}html{scroll-padding-top:108px}.tabs{top:64px}.tabs a{font-size:15px}}
+@media(max-width:420px){.top{--iph:54px}.top .smi{height:28px!important}}
 </style>
 <header class="top">
   <a href="#top" aria-label="SMI — back to top"><img class="smi" src="assets/smi-logo.png" alt="Srishti Manipal Institute of Art, Design & Technology, Bengaluru"></a>
@@ -64,7 +69,7 @@ a{color:inherit}button{font:inherit;color:inherit}
     <a class="hide sec" href="#intersections" style="--c:#278D73">Intersections</a>
     <a class="hide sec" href="#interim" style="--c:#E52E82">Interim</a>
     <a class="hide sec" href="#interlude" style="--c:#5140A3">Interlude</a>
-    <a class="go nav-link" href="https://interpretations2026.srishtimanipalinstitute.in/start" aria-label="Navigate the exhibition"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg>Navigate</a>
+    <a class="go nav-link" href="https://interpretations2026.srishtimanipalinstitute.in/start" aria-label="Navigate the exhibition"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg><span class="tx">Navigate</span></a>
   </nav>
   <img class="ip" src="assets/interpretations-logo.png" alt="Interpretations 2026">
 </header>
@@ -629,8 +634,10 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 /* one stage per show: colour, animated texture, poster lettering and title, all in one place so nothing overlaps */
 .stage{position:sticky;top:var(--hd);height:var(--hh);margin-bottom:calc(var(--hh) * -1);overflow:hidden;background:var(--bg);pointer-events:none;z-index:0}
 .stw{position:absolute;inset:0;--fade:linear-gradient(to right,rgba(0,0,0,var(--ml)) calc(var(--pl) + var(--pw) - 40px),rgba(0,0,0,.38) calc(var(--pl) + var(--pw) + 180px));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
-.stex{position:absolute;top:calc(var(--by) * var(--k));height:max(calc(var(--bh) * var(--k)),calc(100% - var(--by) * var(--k)));left:calc(var(--bw) * var(--k) * -2);width:calc(100vw + var(--bw) * var(--k) * 4);background-size:calc(var(--bw) * var(--k) * 2) calc(var(--bh) * var(--k));background-repeat:repeat;background-position:calc(var(--pl) + var(--bx) * var(--k) + var(--bw) * var(--k) * 2) 0;animation:stex var(--sp,90s) linear infinite;will-change:transform}
-@keyframes stex{from{transform:translateX(0)}to{transform:translateX(calc(var(--bw) * var(--k) * -2))}}
+.stex{position:absolute;top:0;left:0;height:100%;width:calc(100% + var(--tw) * var(--k));background-size:calc(var(--tw) * var(--k)) calc(var(--th) * var(--k));background-repeat:repeat;background-position:var(--pl) 0;animation:stex var(--sp,90s) linear infinite;will-change:transform}
+@keyframes stex{to{transform:translateX(calc(var(--tw) * var(--k) * -1))}}
+.stex.drift{--k2:max(var(--k),calc((100vw + 240px) / 2024),calc((var(--hh) + 240px) / 1712));top:-120px;left:-120px;width:calc(var(--k2) * 2024);height:calc(var(--k2) * 1712);background-size:100% 100%;background-repeat:no-repeat;animation:drift var(--sp,90s) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-100px,0)}to{transform:translate(100px,-60px)}}
 .pk,.pt{position:absolute;top:0;left:var(--pl);width:var(--pw);height:calc(var(--pw) / var(--arn));transform:translateY(var(--po));will-change:transform}
 .pk{display:block;object-fit:fill}
 .pk.dodge{mix-blend-mode:color-dodge}
@@ -652,7 +659,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </style>
 <!-- ============ INTERSECTIONS ============ -->
 <div class="show" data-k="isx" style="--bg:#278D73;--arn:0.7071;--sp:70s">
-  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-isx.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-isx.webp);--bx:-75.7;--by:-24.4;--bw:998.2;--bh:1230.0"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-isx.webp" alt=""><div class="pdt" style="top:62.59cqh;left:49.66%;font-size:2.053cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
+  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-isx.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/ptex-isx.webp);--tw:993.74;--th:1383.4"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-isx.webp" alt=""><div class="pdt" style="top:62.59cqh;left:49.66%;font-size:2.053cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="intersections" style="--bg:#278D73;--arn:0.7072;--sp:80s" aria-labelledby="h-isx">
   <h2 class="sr" id="h-isx">Intersections — Bayalu Bhava: Journeys Across Land and Water. SMI Projects Exhibition, Foundation (FSP), BVOC, PGDP. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
@@ -676,7 +683,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </div>
 
 <div class="show" data-k="itm" style="--bg:#E52E82;--arn:0.7071;--sp:100s">
-  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-itm.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-itm.webp);--bx:-217.1;--by:-379.0;--bw:1817.4;--bh:1584.6"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-itm.webp" alt=""><div class="pdt" style="top:61.78cqh;left:48.20%;font-size:2.041cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
+  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-itm.webp" alt=""><div class="stw"><div class="stex drift" style="background-image:url(assets/pst/ptex-itm.webp);--tw:2024;--th:1712"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-itm.webp" alt=""><div class="pdt" style="top:61.78cqh;left:48.20%;font-size:2.041cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="interim" style="--bg:#E52E82;--arn:0.7072;--sp:110s" aria-labelledby="h-itm">
   <h2 class="sr" id="h-itm">Interim — Out of One's Place. SMI Projects Exhibition, Year II &amp; III. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
@@ -746,7 +753,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </div>
 <!-- ============ INTERLUDE ============ -->
 <div class="show" data-k="itl" style="--bg:#5140A3;--arn:0.7071;--sp:60s">
-  <div class="stage" aria-hidden="true"><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-itl.webp);--bx:-34.5;--by:-157.8;--bw:1063.3;--bh:1363.2"></div></div><img class="pk dodge" src="assets/pst/vstack-itl.webp" alt=""><div class="pt"><div class="in"><img src="assets/pst/vtitle-itl.webp" alt=""><div class="pdt" style="top:62.64cqh;left:51.59%;font-size:2.111cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
+  <div class="stage" aria-hidden="true"><div class="stw"><div class="stex" style="background-image:url(assets/pst/ptex-itl.webp);--tw:718.74;--th:921.39"></div></div><img class="pk dodge" src="assets/pst/vstack-itl.webp" alt=""><div class="pt"><div class="in"><img src="assets/pst/vtitle-itl.webp" alt=""><div class="pdt" style="top:62.64cqh;left:51.59%;font-size:2.111cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="interlude" style="--bg:#5140A3;--arn:0.7072;--sp:60s" aria-labelledby="h-itl">
   <h2 class="sr" id="h-itl">Interlude — Liminality: The In-Between. SMI Projects Exhibition, Masters Year 1. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
