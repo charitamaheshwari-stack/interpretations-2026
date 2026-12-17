@@ -36,19 +36,27 @@ a{color:inherit}button{font:inherit;color:inherit}
 
 <style>
 .top{position:sticky;top:0;z-index:30;height:80px;display:flex;align-items:center;gap:20px;padding:0 max(4vw,14px);background:#fff;color:#000;border-bottom:1px solid #e4e4e4}
-.top .smi{height:46px;width:auto;display:block}
+.top .smi{height:62px;width:auto;display:block}
 .top nav{display:flex;align-items:center;gap:22px;margin-left:auto}
 .top nav a{text-decoration:none;font-family:Acumin,"Barlow Condensed",sans-serif;font-stretch:72%;font-weight:600;font-size:18px;letter-spacing:.02em;text-transform:uppercase;padding:6px 0}
 .top nav a.sec{color:var(--c);box-shadow:inset 0 -4px 0 transparent;transition:box-shadow .3s,transform .25s cubic-bezier(.3,1.8,.5,1)}
 .top nav a.sec:hover{color:var(--c);transform:translateY(-2px)}
 .top nav a.sec.cur{box-shadow:inset 0 -5px 0 var(--c)}
 .top nav a:hover{opacity:.85}
-.top .ip{height:56px;width:auto;display:block}
+.top .ip{height:66px;width:auto;display:block}
 .go{background:#000;color:#fff!important;padding:10px 18px!important;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .go:hover{background:var(--yel)!important;color:#000!important}
 @media(max-width:1000px){.top nav .hide{display:none}}
-@media(max-width:620px){.top{height:64px;gap:10px}.top .smi{height:30px}.top .ip{height:38px}.go{font-size:15px!important;padding:8px 12px!important}.go .lg{display:none}html{scroll-padding-top:64px}}
-@media(max-width:420px){.top .ip{display:none}}
+:root{--hd:80px}
+.tabs{display:none}
+.go .ni{width:20px;height:20px;flex:none;margin-right:8px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.go:hover .ni{transform:rotate(-12deg) scale(1.12)}
+@media(max-width:1000px){:root{--hd:124px}html{scroll-padding-top:124px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:80px;z-index:29;height:44px;background:#fff;border-bottom:1px solid #e4e4e4}
+  .tabs a{display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:Acumin,"Barlow Condensed",sans-serif;font-stretch:72%;font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--c);box-shadow:inset 0 -3px 0 transparent;transition:box-shadow .25s,background .25s}
+  .tabs a.cur{box-shadow:inset 0 -4px 0 var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}}
+@media(max-width:620px){.top{height:64px;gap:10px}.top .smi{height:40px}.top .ip{height:46px}.go{font-size:15px!important;padding:8px 12px!important}.go .lg{display:none}:root{--hd:108px}html{scroll-padding-top:108px}.tabs{top:64px}.tabs a{font-size:15px}}
+@media(max-width:420px){.top .ip{display:none}.top .smi{height:36px}}
 </style>
 <header class="top">
   <a href="#top" aria-label="SMI — back to top"><img class="smi" src="assets/smi-logo.png" alt="Srishti Manipal Institute of Art, Design & Technology, Bengaluru"></a>
@@ -56,10 +64,15 @@ a{color:inherit}button{font:inherit;color:inherit}
     <a class="hide sec" href="#intersections" style="--c:#278D73">Intersections</a>
     <a class="hide sec" href="#interim" style="--c:#E52E82">Interim</a>
     <a class="hide sec" href="#interlude" style="--c:#5140A3">Interlude</a>
-    <a class="go nav-link" href="https://interpretations2026.srishtimanipalinstitute.in/start"><span class="lg">Navigate the&nbsp;</span>exhibition →</a>
+    <a class="go nav-link" href="https://interpretations2026.srishtimanipalinstitute.in/start" aria-label="Navigate the exhibition"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7.6 2.9L13.5 21z" fill="currentColor"/></svg>Navigate</a>
   </nav>
   <img class="ip" src="assets/interpretations-logo.png" alt="Interpretations 2026">
 </header>
+<nav class="tabs" aria-label="Shows">
+  <a class="sec" href="#intersections" style="--c:#278D73">Intersections</a>
+  <a class="sec" href="#interim" style="--c:#E52E82">Interim</a>
+  <a class="sec" href="#interlude" style="--c:#5140A3">Interlude</a>
+</nav>
 
 <!-- ============ HERO: Interpretations (final hero animation, supplied) ============ -->
 <style>
@@ -575,7 +588,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 <style>
 /* The three show posters, rebuilt in layers so they run edge to edge:
    poster colour, the big lettering, the texture (animated, mirrored so it never shows a seam), then title, logo and the live date */
-.pst{position:relative;background:var(--bg);color:#fff;--hh:calc(100svh - 80px);--pw:calc(var(--hh) * var(--arn));--pl:max(3vw,16px)}
+.pst{position:relative;color:#fff}
 .pbg{position:sticky;top:80px;height:var(--hh);margin-bottom:calc(var(--hh) * -1);overflow:hidden;z-index:0}
 .prect{position:absolute;top:0;left:var(--pl);height:100%;width:var(--pw);container-type:size}
 .prect img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -604,7 +617,6 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 .ptx .go3{justify-self:start;margin-top:6px;background:#000;color:#FBED21;text-decoration:none;font-family:Acumin,"Barlow Condensed",sans-serif;font-stretch:72%;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em;padding:12px 18px}
 .ptx .go3:hover{background:#FBED21;color:#000}
 @media (max-width:900px),(max-aspect-ratio:5/4){
-  .pst{--pw:min(100vw,560px);--pl:calc((100vw - var(--pw)) / 2)}
   .pbg{position:relative;top:0;height:calc(var(--pw) / var(--arn));margin-bottom:0}
   .ptx{margin:0 auto;padding:20px 16px 56px;min-height:0;max-width:640px}
 }
@@ -612,34 +624,36 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 
 <style>
 /* One texture layer runs behind each whole show (poster, text and list) so the pages flow into each other */
-.show{position:relative;background:var(--bg);overflow:clip;--hh:calc(100svh - 80px);--pw:calc(var(--hh) * var(--arn));--pl:max(3vw,16px)}
-.show>.pst,.show>.plist{background:transparent}
-.sbg{position:sticky;top:80px;height:var(--hh);margin-bottom:calc(var(--hh) * -1);overflow:hidden;z-index:0;pointer-events:none;--fade:linear-gradient(to right,#000 calc(var(--pl) + var(--pw) - 40px),rgba(0,0,0,.3) calc(var(--pl) + var(--pw) + 160px));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.show{position:relative;background:var(--bg);overflow:clip;--hh:calc(100svh - var(--hd));--pw:calc(var(--hh) * var(--arn));--pl:max(3vw,16px);--k:calc(var(--pw) / 841.9);--po:0px;--ml:1}
+.show>.pst,.show>.plist{background:transparent;position:relative;z-index:1}
+/* one stage per show: colour, animated texture, poster lettering and title, all in one place so nothing overlaps */
+.stage{position:sticky;top:var(--hd);height:var(--hh);margin-bottom:calc(var(--hh) * -1);overflow:hidden;background:var(--bg);pointer-events:none;z-index:0}
+.stw{position:absolute;inset:0;--fade:linear-gradient(to right,rgba(0,0,0,var(--ml)) calc(var(--pl) + var(--pw) - 40px),rgba(0,0,0,.38) calc(var(--pl) + var(--pw) + 180px));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.stex{position:absolute;top:calc(var(--by) * var(--k));height:max(calc(var(--bh) * var(--k)),calc(100% - var(--by) * var(--k)));left:calc(var(--bw) * var(--k) * -2);width:calc(100vw + var(--bw) * var(--k) * 4);background-size:calc(var(--bw) * var(--k) * 2) calc(var(--bh) * var(--k));background-repeat:repeat;background-position:calc(var(--pl) + var(--bx) * var(--k) + var(--bw) * var(--k) * 2) 0;animation:stex var(--sp,90s) linear infinite;will-change:transform}
+@keyframes stex{from{transform:translateX(0)}to{transform:translateX(calc(var(--bw) * var(--k) * -2))}}
+.pk,.pt{position:absolute;top:0;left:var(--pl);width:var(--pw);height:calc(var(--pw) / var(--arn));transform:translateY(var(--po));will-change:transform}
+.pk{display:block;object-fit:fill}
+.pk.dodge{mix-blend-mode:color-dodge}
+.pt{container-type:size}
+.pt .in{position:absolute;inset:0;opacity:0;transform:translateY(50px) scale(.94);transition:opacity .8s .15s,transform 1.1s .15s cubic-bezier(.3,1.45,.5,1)}
+.show:has(.pst.seen) .pt .in{opacity:1;transform:none}
+.pt img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .show .ptx,.show .plist .wrap{text-shadow:0 1px 14px color-mix(in srgb,var(--bg) 85%,transparent)}
 .show .kk span,.show .go3,.show .chip,.show .seeall,.show .search,.show .row:hover{text-shadow:none}
-.stex{position:absolute;top:0;height:100%;left:calc(var(--pl) - var(--pw) * 2);width:calc(100vw + var(--pw) * 6);background-size:calc(var(--pw) * 2) 100%;background-repeat:repeat-x;animation:stex var(--sp,90s) linear infinite;will-change:transform}
-@keyframes stex{from{transform:translateX(0)}to{transform:translateX(calc(var(--pw) * -2))}}
-.show:has(#interlude) .stex{animation:stex var(--sp) linear infinite,texbreathe 7s ease-in-out infinite alternate}
-.show .pbg .ptex{display:none}
-.show .pst,.show .plist{position:relative;z-index:1}
-.pstk img{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .show .plist>.wrap{padding-top:clamp(24px,5vh,60px)}
+.show .ptx{min-height:var(--hh)}
 @media (max-width:900px),(max-aspect-ratio:5/4){
   .show{--pw:min(100vw,560px);--pl:calc((100vw - var(--pw)) / 2)}
-  .sbg{position:absolute;inset:0;height:auto;margin:0;--fade:linear-gradient(to bottom,#000 calc(var(--pw) / var(--arn) - 60px),rgba(0,0,0,.3) calc(var(--pw) / var(--arn) + 140px))}
-  .stex{background-image:var(--tv)!important;background-size:calc(var(--pw) * 2) calc(var(--pw) / var(--arn) * 2);background-repeat:repeat;width:calc(100vw + var(--pw) * 6)}
+  .stw{--fade:linear-gradient(to bottom,rgba(0,0,0,var(--ml)) calc(var(--pw) / var(--arn) - 60px),rgba(0,0,0,.38) calc(var(--pw) / var(--arn) + 120px))}
+  .show .pst::before{content:"";display:block;height:calc(var(--pw) / var(--arn))}
+  .show .ptx{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.stex{animation:none!important}}
 </style>
 <!-- ============ INTERSECTIONS ============ -->
-<div class="show" style="--bg:#278D73;--arn:0.7072;--sp:80s">
-  <div class="sbg" aria-hidden="true"><div class="stex" style="background-image:url(assets/pst/tex-isx.webp);--tv:url(assets/pst/texv-isx.webp)"></div></div>
+<div class="show" data-k="isx" style="--bg:#278D73;--arn:0.7071;--sp:70s">
+  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-isx.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-isx.webp);--bx:-75.7;--by:-24.4;--bw:998.2;--bh:1230.0"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-isx.webp" alt=""><div class="pdt" style="top:62.59cqh;left:49.66%;font-size:2.053cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="intersections" style="--bg:#278D73;--arn:0.7072;--sp:80s" aria-labelledby="h-isx">
-  <div class="pbg" aria-hidden="true">
-    <div class="prect pstk"><img src="assets/pst/stack-isx.webp" alt=""></div>
-    <div class="ptex" style="background-image:url(assets/pst/tex-isx.webp)"></div>
-    <div class="prect pttl"><img src="assets/pst/title-isx.webp" alt=""><div class="pdt" style="top:62.75cqh;left:49.7%;font-size:1.88cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div>
-  </div>
   <h2 class="sr" id="h-isx">Intersections — Bayalu Bhava: Journeys Across Land and Water. SMI Projects Exhibition, Foundation (FSP), BVOC, PGDP. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
     <div class="kk"><span>Intersections</span><span>Foundation Studies Programme</span></div>
@@ -661,14 +675,9 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </section>
 </div>
 
-<div class="show" style="--bg:#E52E82;--arn:0.7072;--sp:110s">
-  <div class="sbg" aria-hidden="true"><div class="stex" style="background-image:url(assets/pst/tex-itm.webp);--tv:url(assets/pst/texv-itm.webp)"></div></div>
+<div class="show" data-k="itm" style="--bg:#E52E82;--arn:0.7071;--sp:100s">
+  <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-itm.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-itm.webp);--bx:-217.1;--by:-379.0;--bw:1817.4;--bh:1584.6"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-itm.webp" alt=""><div class="pdt" style="top:61.78cqh;left:48.20%;font-size:2.041cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="interim" style="--bg:#E52E82;--arn:0.7072;--sp:110s" aria-labelledby="h-itm">
-  <div class="pbg" aria-hidden="true">
-    <div class="prect pstk"><img src="assets/pst/stack-itm.webp" alt=""></div>
-    <div class="ptex" style="background-image:url(assets/pst/tex-itm.webp)"></div>
-    <div class="prect pttl"><img src="assets/pst/title-itm.webp" alt=""><div class="pdt" style="top:61.95cqh;left:48.3%;font-size:1.88cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div>
-  </div>
   <h2 class="sr" id="h-itm">Interim — Out of One's Place. SMI Projects Exhibition, Year II &amp; III. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
     <div class="kk"><span>Interim</span><span>Year II &amp; III</span></div>
@@ -736,14 +745,9 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </section>
 </div>
 <!-- ============ INTERLUDE ============ -->
-<div class="show" style="--bg:#5140A3;--arn:0.7072;--sp:60s">
-  <div class="sbg" aria-hidden="true"><div class="stex" style="background-image:url(assets/pst/tex-itl.webp);--tv:url(assets/pst/texv-itl.webp)"></div></div>
+<div class="show" data-k="itl" style="--bg:#5140A3;--arn:0.7071;--sp:60s">
+  <div class="stage" aria-hidden="true"><div class="stw"><div class="stex" style="background-image:url(assets/pst/vtex-itl.webp);--bx:-34.5;--by:-157.8;--bw:1063.3;--bh:1363.2"></div></div><img class="pk dodge" src="assets/pst/vstack-itl.webp" alt=""><div class="pt"><div class="in"><img src="assets/pst/vtitle-itl.webp" alt=""><div class="pdt" style="top:62.64cqh;left:51.59%;font-size:2.111cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="interlude" style="--bg:#5140A3;--arn:0.7072;--sp:60s" aria-labelledby="h-itl">
-  <div class="pbg" aria-hidden="true">
-    <div class="prect pstk"><img src="assets/pst/stack-itl.webp" alt=""></div>
-    <div class="ptex" style="background-image:url(assets/pst/tex-itl.webp)"></div>
-    <div class="prect pttl"><img src="assets/pst/title-itl.webp" alt=""><div class="pdt" style="top:62.6cqh;left:51.2%;font-size:1.88cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div>
-  </div>
   <h2 class="sr" id="h-itl">Interlude — Liminality: The In-Between. SMI Projects Exhibition, Masters Year 1. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
     <div class="kk"><span>Interlude</span><span>PG · Masters Year 1</span></div>
@@ -1043,7 +1047,7 @@ const chunk=[["Interpretations 2026","#FBED21"],["Intersections · Journeys Acro
 mt.innerHTML=chunk+chunk+chunk;let mxp=0,lastY=scrollY,vel=0;
 
 /* ---------- posters: title slips when seen, lettering drifts ---------- */
-const posterObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:.35});
+const posterObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")}),{threshold:0,rootMargin:"0px 0px -25% 0px"});
 document.querySelectorAll(".pst,.ov").forEach(p=>posterObs.observe(p));
 const drifts=[...document.querySelectorAll(".drift")];
 const bands=[...document.querySelectorAll(".fault i")],faultHost=document.getElementById("interim"),shift=[-1,.6,-.4,.9,-.7];
@@ -1104,11 +1108,23 @@ const bq=document.querySelector(".note blockquote");
 bq.querySelectorAll("p").forEach(p=>{p.innerHTML=p.textContent.split(/(\s+)/).map(t=>/\s/.test(t)||!t?t:`<span class="w">${esc(t)}</span>`).join("")});
 const words=[...bq.querySelectorAll(".w")];if(reduce)words.forEach(w=>w.classList.add("lit"));
 const ctaH=document.getElementById("ctah");
-const secLinks=[...document.querySelectorAll(".top nav a.sec")];
+const secLinks=[...document.querySelectorAll(".top nav a.sec,.tabs a.sec")];
 const chapOf={intersections:"intersections",journeys:"intersections",interim:"interim",people:"interim",projects:"interim",note:"",shows:"",interlude:"interlude",thresholds:"interlude",top:""};
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=chapOf[e.target.id];secLinks.forEach(l=>l.classList.toggle("cur",!!c&&l.getAttribute("href")==="#"+c))}}),{rootMargin:"-45% 0px -50% 0px"});
 Object.keys(chapOf).forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
 
+
+/* ---------- show stages: poster rides with its section, texture keeps running ---------- */
+const SHOWS=[...document.querySelectorAll(".show")].map(el=>({el,pst:el.querySelector(".pst"),pk:el.querySelector(".pk")}));
+const mobMQ=matchMedia("(max-width:900px),(max-aspect-ratio:5/4)");
+const hdPx=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hd"))||80;
+function stageMove(){const hd=hdPx(),vh=innerHeight;
+  for(const sh of SHOWS){const r=sh.el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+    const p=sh.pst.getBoundingClientRect(),ph=sh.pk.offsetHeight||1;
+    const po=mobMQ.matches?Math.min(0,p.top-hd):Math.min(0,p.bottom-hd-ph);
+    sh.el.style.setProperty("--po",po.toFixed(1)+"px");
+    sh.el.style.setProperty("--ml",Math.max(.38,Math.min(1,1+po/ph*1.6)).toFixed(3));}}
+addEventListener("scroll",stageMove,{passive:true});addEventListener("resize",stageMove);stageMove();
 /* ---------- one frame loop for everything that follows the scroll ---------- */
 function frame(){
   const vh=innerHeight,y=scrollY;
