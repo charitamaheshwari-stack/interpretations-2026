@@ -634,10 +634,10 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 /* one stage per show: colour, animated texture, poster lettering and title, all in one place so nothing overlaps */
 .stage{position:sticky;top:var(--hd);height:var(--hh);margin-bottom:calc(var(--hh) * -1);overflow:hidden;background:var(--bg);pointer-events:none;z-index:0}
 .stw{position:absolute;inset:0;--fade:linear-gradient(to right,rgba(0,0,0,var(--ml)) calc(var(--pl) + var(--pw) - 40px),rgba(0,0,0,.38) calc(var(--pl) + var(--pw) + 180px));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
-.stex{position:absolute;top:0;left:0;height:100%;width:calc(100% + var(--tw) * var(--k));background-size:calc(var(--tw) * var(--k)) calc(var(--th) * var(--k));background-repeat:repeat;background-position:var(--pl) 0;animation:stex var(--sp,90s) linear infinite;will-change:transform}
-@keyframes stex{to{transform:translateX(calc(var(--tw) * var(--k) * -1))}}
-.stex.drift{--k2:max(var(--k),calc((100vw + 240px) / 2024),calc((var(--hh) + 240px) / 1712));top:-120px;left:-120px;width:calc(var(--k2) * 2024);height:calc(var(--k2) * 1712);background-size:100% 100%;background-repeat:no-repeat;animation:drift var(--sp,90s) ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-100px,0)}to{transform:translate(100px,-60px)}}
+/* the texture breathes: it eases one way, then back, with a slight swell; no scrolling loop */
+.stex{position:absolute;top:-90px;left:-90px;width:calc(100% + 180px);height:calc(100% + 180px);background-size:calc(var(--tw) * var(--k)) calc(var(--th) * var(--k));background-repeat:repeat;background-position:var(--pl) 0;animation:tdrift var(--sp,24s) ease-in-out infinite alternate;will-change:transform}
+@keyframes tdrift{0%{transform:translate(-55px,-18px) scale(1)}50%{transform:translate(10px,22px) scale(1.035)}100%{transform:translate(60px,-10px) scale(1.015)}}
+.stex.drift{--k2:max(var(--k),calc((100vw + 240px) / 2024),calc((var(--hh) + 240px) / 1712));top:-120px;left:-120px;width:calc(var(--k2) * 2024);height:calc(var(--k2) * 1712);background-size:100% 100%;background-repeat:no-repeat;animation:tdrift var(--sp,24s) ease-in-out infinite alternate}
 .pk,.pt{position:absolute;top:0;left:var(--pl);width:var(--pw);height:calc(var(--pw) / var(--arn));transform:translateY(var(--po));will-change:transform}
 .pk{display:block;object-fit:fill}
 .pk.dodge{mix-blend-mode:color-dodge}
@@ -658,7 +658,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 @media (prefers-reduced-motion:reduce){.stex{animation:none!important}}
 </style>
 <!-- ============ INTERSECTIONS ============ -->
-<div class="show" data-k="isx" style="--bg:#278D73;--arn:0.7071;--sp:70s">
+<div class="show" data-k="isx" style="--bg:#278D73;--arn:0.7071;--sp:22s">
   <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-isx.webp" alt=""><div class="stw"><div class="stex" style="background-image:url(assets/pst/ptex-isx.webp);--tw:993.74;--th:1383.4"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-isx.webp" alt=""><div class="pdt" style="top:62.59cqh;left:49.66%;font-size:2.053cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="intersections" style="--bg:#278D73;--arn:0.7072;--sp:80s" aria-labelledby="h-isx">
   <h2 class="sr" id="h-isx">Intersections — Bayalu Bhava: Journeys Across Land and Water. SMI Projects Exhibition, Foundation (FSP), BVOC, PGDP. December 18–19, 10 AM – 5 PM.</h2>
@@ -674,7 +674,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 
 
 <!-- ============ INTERIM ============ -->
-<section class="plist band" id="journeys" style="--bg:#278D73;--sp:70s" aria-labelledby="journeys-h">
+<section class="plist band" id="journeys" style="--bg:#278D73;--sp:22s" aria-labelledby="journeys-h">
   <div class="wrap">
     <div class="ihead"><div><h2 class="rv" id="journeys-h">The 7 journeys</h2><p>Foundation, BVOC and PGDP students travelled across land and water. Select a journey to read about it and the people who led it.</p></div></div>
     <ul class="rows" id="jrows"></ul>
@@ -682,7 +682,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </section>
 </div>
 
-<div class="show" data-k="itm" style="--bg:#E52E82;--arn:0.7071;--sp:100s">
+<div class="show" data-k="itm" style="--bg:#E52E82;--arn:0.7071;--sp:26s">
   <div class="stage" aria-hidden="true"><img class="pk" src="assets/pst/vstack-itm.webp" alt=""><div class="stw"><div class="stex drift" style="background-image:url(assets/pst/ptex-itm.webp);--tw:2024;--th:1712"></div></div><div class="pt"><div class="in"><img src="assets/pst/vtitle-itm.webp" alt=""><div class="pdt" style="top:61.78cqh;left:48.20%;font-size:2.041cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
 <section class="pst" id="interim" style="--bg:#E52E82;--arn:0.7072;--sp:110s" aria-labelledby="h-itm">
   <h2 class="sr" id="h-itm">Interim — Out of One's Place. SMI Projects Exhibition, Year II &amp; III. December 18–19, 10 AM – 5 PM.</h2>
@@ -752,9 +752,9 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </section>
 </div>
 <!-- ============ INTERLUDE ============ -->
-<div class="show" data-k="itl" style="--bg:#5140A3;--arn:0.7071;--sp:60s">
+<div class="show" data-k="itl" style="--bg:#5140A3;--arn:0.7071;--sp:19s">
   <div class="stage" aria-hidden="true"><div class="stw"><div class="stex" style="background-image:url(assets/pst/ptex-itl.webp);--tw:718.74;--th:921.39"></div></div><img class="pk dodge" src="assets/pst/vstack-itl.webp" alt=""><div class="pt"><div class="in"><img src="assets/pst/vtitle-itl.webp" alt=""><div class="pdt" style="top:62.64cqh;left:51.59%;font-size:2.111cqh">18-19 December<i>I</i>10 AM - 5 PM</div></div></div></div>
-<section class="pst" id="interlude" style="--bg:#5140A3;--arn:0.7072;--sp:60s" aria-labelledby="h-itl">
+<section class="pst" id="interlude" style="--bg:#5140A3;--arn:0.7072;--sp:19s" aria-labelledby="h-itl">
   <h2 class="sr" id="h-itl">Interlude — Liminality: The In-Between. SMI Projects Exhibition, Masters Year 1. December 18–19, 10 AM – 5 PM.</h2>
   <div class="ptx"><div class="inner">
     <div class="kk"><span>Interlude</span><span>PG · Masters Year 1</span></div>
@@ -772,7 +772,7 @@ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!running)
 </section>
 
 
-<section class="plist band" id="thresholds" style="--bg:#5140A3;--sp:60s" aria-labelledby="thresholds-h">
+<section class="plist band" id="thresholds" style="--bg:#5140A3;--sp:19s" aria-labelledby="thresholds-h">
   <div class="wrap">
     <div class="ihead"><div><h2 class="rv" id="thresholds-h">The 3 studios</h2><p>First-year Masters students explore the in-between. Select a studio to read about it and its facilitators.</p></div></div>
     <ul class="rows" id="trows"></ul>
