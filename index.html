@@ -1037,7 +1037,7 @@ function openDetail(o){
   dc.innerHTML=`<div class="kick">${esc(o.kick)}</div>
   <div class="dh"><span class="n">${esc(o.n)}</span><h3 id="dt">${esc(o.t)}</h3></div>
   <p class="brief">${esc(o.text)}</p>
-  <div class="proc" aria-label="Process pictures">${(o.imgs&&o.imgs.length)?o.imgs.slice(0,6).map(u=>`<span style="background:#000 url('${esc(u)}') center/cover"></span>`).join(""):`<span></span><span></span><span></span><em>Process pictures coming soon</em>`}</div>
+  ${(o.imgs&&o.imgs.length)?`<div class="proc" aria-label="Process pictures">${o.imgs.slice(0,6).map(u=>`<span style="background:#000 url('${esc(u)}') center/cover"></span>`).join("")}</div>`:""}
   <div class="arts"><h4>${o.ppl.length>1?"Facilitators":"Facilitator"}</h4><div class="ag">${o.ppl.map(port).join("")}</div></div>`;
   if(o.hash){try{history.replaceState(null,"","#"+o.hash)}catch(e){}}
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
