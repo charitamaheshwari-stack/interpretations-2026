@@ -1104,12 +1104,11 @@ seeBtn.addEventListener("click",()=>{const was=showAll;showAll=!showAll;renderRo
 rowsEl.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.open){e.preventDefault();openP(+e.target.dataset.open)}});
 
 /* ---------- Intersections and Interlude lists ---------- */
-function simpleRows(el,items,open){el.innerHTML=items.map((r,i)=>`<li class="row" tabindex="0" data-open="${i}"><span class="no">${pad(i+1)}</span><span class="t">${esc(r.t)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span><span class="p">${esc(r.p)}</span><span class="c">${esc(r.c)}</span></li>`).join("");
+function simpleRows(el,items,open,key){el.innerHTML=items.map((r,i)=>`<li class="row" tabindex="0" data-${key}="${i}"><span class="no">${pad(i+1)}</span><span class="t">${esc(r.t)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span><span class="p">${esc(r.p)}</span><span class="c">${esc(r.c)}</span></li>`).join("");
   el.querySelectorAll(".row").forEach(r=>{if(reduce)r.classList.add("in");else rowObs.observe(r)});
-  el.addEventListener("click",e=>{const r=e.target.closest(".row");if(r)open(+r.dataset.open)});
-  el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.open){e.preventDefault();open(+e.target.dataset.open)}})}
-simpleRows(document.getElementById("jrows"),J.map(j=>({t:j.t,sub:j.place,p:names(j.ppl.map(x=>x[0])),c:j.prog})),openJ);
-simpleRows(document.getElementById("trows"),L.map(l=>({t:l.short,sub:l.t!==l.short?l.t:"",p:names(l.ppl.map(x=>x[0])),c:l.med})),openL);
+  el.addEventListener("keydown",e=>{const v=e.target.dataset&&e.target.dataset[key];if((e.key==="Enter"||e.key===" ")&&v!=null){e.preventDefault();open(+v)}})}
+simpleRows(document.getElementById("jrows"),J.map(j=>({t:j.t,sub:j.place,p:names(j.ppl.map(x=>x[0])),c:j.prog})),openJ,"openj");
+simpleRows(document.getElementById("trows"),L.map(l=>({t:l.short,sub:l.t!==l.short?l.t:"",p:names(l.ppl.map(x=>x[0])),c:l.med})),openL,"openl");
 
 /* ---------- headings, quote, header ---------- */
 document.querySelectorAll(".rv").forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,k)=>`<span class="wd"><b style="transition-delay:${k*55}ms">${esc(w)}</b></span>`).join(" ")});
